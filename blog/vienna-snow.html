@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <script>document.body.setAttribute('data-theme', localStorage.getItem('site-theme') || 'light');</script>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="theme-color" content="#1c1d24" />
+        <link rel="stylesheet" href="../assets/css/style.css" />
+        <link rel="icon" href="../assets/images/star-icon.png" type="image/png" />
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=Inconsolata:wght@200..900&family=Quantico:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+
+        <title>vienna in the snow</title>
+    </head>
+
+    <body>
+        <div class="gallery-wrapper">
+
+            <header class="floating-header">
+                <a href="./feed.html" class="back-link">&larr; back</a>
+                <h1>vienna in the snow</h1>
+            </header>
+
+<main class="content-grid">
+    <div class="grid-box image-block snow-block">
+        <figure>
+            <video src="../assets/images/feed/snow/train-afternoon.MOV" muted loop playsinline></video>
+        </figure>
+    </div>
+
+
+    <div class="grid-box image-block snow-block">
+        <figure>
+            <img src="../assets/images/feed/snow/tree.JPG" alt="tree in the snow" loading="lazy">
+        </figure>
+    </div>
+
+
+    <div class="grid-box image-block snow-block">
+        <figure>
+            <video src="../assets/images/feed/snow/bridge.MOV" muted loop playsinline></video>
+        </figure>
+    </div>
+
+
+
+
+    <div class="grid-box image-block snow-block">
+        <figure>
+            <video src="../assets/images/feed/snow/statue.MOV" muted loop playsinline></video>
+        </figure>
+    </div>
+
+
+
+
+
+
+    <div class="grid-box image-block snow-block">
+        <figure>
+            <img src="../assets/images/feed/snow/bus.JPG" alt="bus in the snow" loading="lazy">
+        </figure>
+    </div>
+
+
+
+
+
+
+    <div class="grid-box image-block snow-block">
+        <figure>
+            <img src="../assets/images/feed/snow/table.JPG" alt="table in the snow" loading="lazy">
+        </figure>
+    </div>
+
+
+    <div class="grid-box image-block snow-block">
+        <figure>
+            <video src="../assets/images/feed/snow/train-day.MOV" muted loop playsinline></video>
+        </figure>
+    </div>
+
+
+
+    <div class="grid-box image-block snow-block">
+        <figure>
+            <img src="../assets/images/feed/snow/bikes.JPG" alt="bikes in the snow" loading="lazy">
+        </figure>
+    </div>
+
+
+
+    <div class="grid-box image-block snow-block">
+        <figure>
+            <img src="../assets/images/feed/snow/tree-night.JPG" alt="tree at night in the snow" loading="lazy">
+        </figure>
+    </div>
+
+
+
+
+
+    <div class="grid-box image-block snow-block">
+        <figure>
+            <video src="../assets/images/feed/snow/trees-home.MOV" muted loop playsinline></video>
+        </figure>
+    </div>
+
+
+    <div class="grid-box image-block snow-block">
+        <figure>
+            <img src="../assets/images/feed/snow/post-snow.JPG" alt="post snow" loading="lazy">
+        </figure>
+    </div>
+
+
+</main>        
+        </div>
+
+        <div id="lightbox" class="lightbox">
+            <img id="lightbox-img" src="" alt="Enlarged view">
+        </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const videos = document.querySelectorAll('.snow-block video');
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.play();
+            } else {
+                entry.target.pause();
+            }
+        });
+    }, { threshold: 0.5 });
+
+    videos.forEach(video => {
+        observer.observe(video);
+
+        video.addEventListener('click', () => {
+            if (video.webkitEnterFullscreen) {
+                video.muted = false;
+                video.webkitEnterFullscreen();
+                return;
+            }
+
+            const isFullscreen = document.fullscreenElement || document.webkitFullscreenElement;
+            if (!isFullscreen) {
+                if (video.requestFullscreen) {
+                    video.requestFullscreen();
+                } else if (video.webkitRequestFullscreen) {
+                    video.webkitRequestFullscreen();
+                }
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                } else if (document.webkitExitFullscreen) {
+                    document.webkitExitFullscreen();
+                }
+            }
+        });
+
+        const onFullscreenChange = () => {
+            const currentFS = document.fullscreenElement || document.webkitFullscreenElement;
+            video.muted = currentFS !== video;
+        };
+
+        document.addEventListener('fullscreenchange', onFullscreenChange);
+        document.addEventListener('webkitfullscreenchange', onFullscreenChange);
+
+        video.addEventListener('webkitendfullscreen', () => {
+            video.muted = true;
+        });
+    });
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const snowImages = document.querySelectorAll('.snow-block img');
+
+    snowImages.forEach(img => {
+        img.addEventListener('click', () => {
+            lightboxImg.src = img.src;
+            lightboxImg.alt = img.alt || '';
+            lightbox.classList.add('active');
+        });
+    });
+
+    lightbox.addEventListener('click', () => {
+        lightbox.classList.remove('active');
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            lightbox.classList.remove('active');
+        }
+    });
+});
+</script>        <script src="../assets/theme.js"></script>
+    </body>
+</html>
