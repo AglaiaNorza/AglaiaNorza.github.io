@@ -1,28 +1,35 @@
 <!doctype html>
 <html lang="en">
     <head>
-        <script> document.body.setAttribute('data-theme', localStorage.getItem('site-theme') || 'light');</script>
+        <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('site-theme') || 'light');</script>
         <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale:1.0" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="theme-color" content="#000000" />
-        <link rel="stylesheet" href="../assets/css/style.css" />
-        <link rel="icon" href="../assets/images/star-icon.png" type="image/png" />
+        <link rel="stylesheet" href="/assets/css/style.css" />
+        <link rel="icon" href="/assets/images/star-icon.png" type="image/png" />
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=Inconsolata:wght@200..900&family=Quantico:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
-        <title>404 | the void</title>
+        <title>404</title>
 
         <style>
+            * {
+                box-sizing: border-box;
+            }
+
             body {
-                background-color: #000 !important; 
+                background-color: #000 !important;
+                color: #fff;
+                font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+                -webkit-font-smoothing: antialiased;
                 display: flex;
                 justify-content: center;
                 align-items: center;
                 min-height: 100vh;
                 margin: 0;
-                padding: 0;
+                padding: 24px;
             }
 
             .void-container {
@@ -30,52 +37,77 @@
                 flex-direction: column;
                 align-items: center;
                 text-align: center;
-                gap: 30px;
-            }
-
-            .void-title {
-                font-family: "Fira Code", monospace;
-                font-size: 2rem;
-                margin: 0;
-                line-height: 1;
-                color: #fff; 
-                border-bottom: none;
+                max-width: 560px;
+                width: 100%;
+                gap: 28px;
             }
 
             .void-gif {
-                max-width: 600px;
                 width: 100%;
-                border: 1px solid #333;
+                max-width: 480px;
+                border-radius: 12px;
+                display: block;
             }
 
+            .void-copy {
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+            }
+
+            .void-title {
+                font-size: clamp(1.75rem, 4vw, 2.25rem);
+                font-weight: 600;
+                letter-spacing: -0.03em;
+                margin: 0;
+                line-height: 1.15;
+                color: #fff;
+                border-bottom: none;
+            }
+
+            .void-subtitle {
+                font-size: 0.95rem;
+                font-weight: 400;
+                color: rgba(255, 255, 255, 0.5);
+                margin: 0;
+                line-height: 1.5;
+            }
 
             .home-link {
-                font-family: "Fira Code", monospace;
-                font-size: 0.9rem;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 0.875rem;
+                font-weight: 500;
+                letter-spacing: -0.01em;
                 color: #fff;
                 text-decoration: none;
-                border: 1px solid #333;
-                padding: 10px 20px;
                 background: transparent;
-                transition: all 0.3s ease;
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                border-radius: 0;
+                padding: 12px 28px;
+                transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
             }
 
             .home-link:hover {
                 background: #fff;
                 color: #000;
+                border-color: #fff;
             }
         </style>
     </head>
 
     <body>
         <div class="void-container">
-            <h1 class="void-title">[error 404]</h1>
-            
-            <img src="../assets/images/index/black-hole.gif" alt="void" class="void-gif">
+            <img src="/assets/images/index/black-hole.gif" alt="Black hole" class="void-gif">
 
-            <a href="index.html" class="home-link">[return home]</a>
+            <div class="void-copy">
+                <p class="void-subtitle">page not found</p>
+            </div>
+
+            <a href="/" class="home-link">[home]</a>
         </div>
 
-        <script src="../assets/theme.js"></script>
+        <script src="/assets/theme.js"></script>
     </body>
 </html>
