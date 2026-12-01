@@ -19,11 +19,11 @@
         <div class="wrapper">
 
             <aside class="post-left-col">
-                
+
                 <div class="post-side-block">
                     <header>
                         <h1 style="border: 1px dotted var(--border-color);
-                            background: var(--quote-bg); padding: 5px;">some pieces</h1>
+                                   background: var(--quote-bg); padding: 5px;">some pieces</h1>
                     </header>
 
                     <div class="sidebar-posts" style="flex-grow: 0; padding-right: 0;">
@@ -55,24 +55,31 @@
 
             <main class="content-grid">
 
+                <a href="./feedpages/tea-advent.html" class="grid-box clickable-block">
+                    <img src="../assets/images/advent-tea/tea-calendar.jpg" style="width: 100%; display: block; margin-bottom: 10px;"></img>
+                    <h3 style="margin-top: 0; border: 1px dotted var(--border-color); background: var(--quote-bg); padding: 5px;">tea advent calendar 2026</h3>
+                    <div class="block-caption">
+                        all teas &rarr;
+                    </div>
+                </a>
 
 
-<a href="./vienna-snow.html" class="grid-box clickable-block">
-    <video src="../assets/images/feed/snow/train-afternoon.mp4" autoplay muted loop playsinline style="width: 100%; display: block; margin-bottom: 10px;"></video>
-    <h3 style="margin-top: 0; border: 1px dotted var(--border-color); background: var(--quote-bg); padding: 5px;">snow falls on vienna</h3>
-    <p style="font-size: 0.9em; line-height: 1.5;">26/11, first snow in vienna. it looked ethereal. i took a lot of pictures.</p>
-    <div class="block-caption">
-        gallery &rarr;
-    </div>
-</a>
+                <a href="./feedpages/vienna-snow.html" class="grid-box clickable-block">
+                    <video src="../assets/images/feed/snow/train-afternoon.mp4" autoplay muted loop playsinline style="width: 100%; display: block; margin-bottom: 10px;"></video>
+                    <h3 style="margin-top: 0; border: 1px dotted var(--border-color); background: var(--quote-bg); padding: 5px;">snow falls on vienna</h3>
+                    <p style="font-size: 0.9em; line-height: 1.5;">26/11, first snow in vienna. it looked ethereal. i took a lot of pictures.</p>
+                    <div class="block-caption">
+                        gallery &rarr;
+                    </div>
+                </a>
 
-<a href="./food.html" class="grid-box clickable-block">
-    <h3 style="margin-top: 0; border: 1px dotted var(--border-color); background: var(--quote-bg); padding: 5px;">student-abroad-food</h3>
-    <p style="font-size: 0.9em; line-height: 1.5;">food that i've been cooking now that i'm living on my own!</p>
-    <div class="block-caption">
-        goto food &rarr;
-    </div>
-</a>
+                <a href="./feedpages/food.html" class="grid-box clickable-block">
+                    <h3 style="margin-top: 0; border: 1px dotted var(--border-color); background: var(--quote-bg); padding: 5px;">student-abroad-food</h3>
+                    <p style="font-size: 0.9em; line-height: 1.5;">food that i've been cooking now that i'm living on my own!</p>
+                    <div class="block-caption">
+                        goto food &rarr;
+                    </div>
+                </a>
 
 
 
@@ -95,7 +102,7 @@
                 </div>
 
 
-                                <div class="grid-box image-block feed-block">
+                <div class="grid-box image-block feed-block">
                     <figure>
                         <video src="../assets/images/feed/fontaines.mp4" muted loop playsinline></video>
                         <figcaption>fontaines d.c. at the unipol arena. a truly truly truly magical night.</figcaption>
@@ -123,90 +130,90 @@
 
 
 
-<div id="lightbox" class="lightbox">
-    <img id="lightbox-img" src="" alt="Enlarged view">
-</div>
+                <div id="lightbox" class="lightbox">
+                    <img id="lightbox-img" src="" alt="Enlarged view">
+                </div>
 
-        <script src="../assets/terminal.js"></script>
+                <script src="../assets/terminal.js"></script>
 
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-    const videos = document.querySelectorAll('.feed-block video');
-    
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.play();
-            } else {
-                entry.target.pause();
-            }
-        });
-    }, { threshold: 0.5 });
+                <script>
+                    document.addEventListener("DOMContentLoaded", () => {
+                        const videos = document.querySelectorAll('.feed-block video');
 
-    videos.forEach(video => {
-        observer.observe(video);
-        
-        video.addEventListener('click', () => {
-            // mobile
-            if (video.webkitEnterFullscreen) {
-                video.muted = false;
-                video.webkitEnterFullscreen();
-                return;
-            }
+                        const observer = new IntersectionObserver((entries) => {
+                            entries.forEach(entry => {
+                                if (entry.isIntersecting) {
+                                    entry.target.play();
+                                } else {
+                                    entry.target.pause();
+                                }
+                            });
+                        }, { threshold: 0.5 });
 
-            const isFullscreen = document.fullscreenElement || document.webkitFullscreenElement;
-            if (!isFullscreen) {
-                if (video.requestFullscreen) {
-                    video.requestFullscreen();
-                } else if (video.webkitRequestFullscreen) {
-                    video.webkitRequestFullscreen();
-                }
-            } else {
-                if (document.exitFullscreen) {
-                    document.exitFullscreen();
-                } else if (document.webkitExitFullscreen) {
-                    document.webkitExitFullscreen();
-                }
-            }
-        });
+                        videos.forEach(video => {
+                            observer.observe(video);
 
-        const onFullscreenChange = () => {
-            const currentFS = document.fullscreenElement || document.webkitFullscreenElement;
-            if (currentFS === video) {
-                video.muted = false;
-            } else {
-                video.muted = true;
-            }
-        };
+                            video.addEventListener('click', () => {
+                                // mobile
+                                if (video.webkitEnterFullscreen) {
+                                    video.muted = false;
+                                    video.webkitEnterFullscreen();
+                                    return;
+                                }
 
-        document.addEventListener('fullscreenchange', onFullscreenChange);
-        document.addEventListener('webkitfullscreenchange', onFullscreenChange);
+                                const isFullscreen = document.fullscreenElement || document.webkitFullscreenElement;
+                                if (!isFullscreen) {
+                                    if (video.requestFullscreen) {
+                                        video.requestFullscreen();
+                                    } else if (video.webkitRequestFullscreen) {
+                                        video.webkitRequestFullscreen();
+                                    }
+                                } else {
+                                    if (document.exitFullscreen) {
+                                        document.exitFullscreen();
+                                    } else if (document.webkitExitFullscreen) {
+                                        document.webkitExitFullscreen();
+                                    }
+                                }
+                            });
 
-        video.addEventListener('webkitendfullscreen', () => {
-            video.muted = true;
-        });
-    });
+                            const onFullscreenChange = () => {
+                                const currentFS = document.fullscreenElement || document.webkitFullscreenElement;
+                                if (currentFS === video) {
+                                    video.muted = false;
+                                } else {
+                                    video.muted = true;
+                                }
+                            };
 
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-    const feedImages = document.querySelectorAll('.feed-block img');
+                            document.addEventListener('fullscreenchange', onFullscreenChange);
+                            document.addEventListener('webkitfullscreenchange', onFullscreenChange);
 
-    feedImages.forEach(img => {
-        img.addEventListener('click', () => {
-            lightboxImg.src = img.src;
-            lightboxImg.alt = img.alt || '';
-            lightbox.classList.add('active');
-        });
-    });
+                            video.addEventListener('webkitendfullscreen', () => {
+                                video.muted = true;
+                            });
+                        });
 
-    lightbox.addEventListener('click', () => {
-        lightbox.classList.remove('active');
-    });
-});
-</script>
+                        const lightbox = document.getElementById('lightbox');
+                        const lightboxImg = document.getElementById('lightbox-img');
+                        const feedImages = document.querySelectorAll('.feed-block img');
+
+                        feedImages.forEach(img => {
+                            img.addEventListener('click', () => {
+                                lightboxImg.src = img.src;
+                                lightboxImg.alt = img.alt || '';
+                                lightbox.classList.add('active');
+                            });
+                        });
+
+                        lightbox.addEventListener('click', () => {
+                            lightbox.classList.remove('active');
+                        });
+                    });
+                </script>
 
 
-        <script src="../assets/theme.js"></script>
+                <script src="../assets/theme.js"></script>
 
 
 
