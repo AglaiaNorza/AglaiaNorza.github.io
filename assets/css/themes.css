@@ -1,0 +1,220 @@
+:root, body[data-theme="light"] {
+    --bg-color: #f4f4f0;
+    --text-color: #000;
+    --border-color: #000;
+    --shadow-color: #000;
+    --link-bg: #e0e0e0;
+    --link-hover-bg: #000;
+    --link-hover-text: #fff;
+    --quote-bg: #f9f9f9;
+}
+
+body[data-theme="paperback"] {
+    --bg-color: #ede4d3;
+    --text-color: #241d17;
+    --border-color: #4a3c30;
+    --shadow-color: #241d17;
+    --link-bg: #dfd3be;
+    --link-hover-bg: #241d17;
+    --link-hover-text: #ede4d3;
+    --quote-bg: #e5dac6;
+}
+
+body[data-theme="lichen"] {
+    --bg-color: #dce3dc;
+    --text-color: #18211b;
+    --border-color: #46594c;
+    --shadow-color: #18211b;
+    --link-bg: #cbd6cb;
+    --link-hover-bg: #18211b;
+    --link-hover-text: #dce3dc;
+    --quote-bg: #d3dcd3;
+}
+
+body[data-theme="lightblue"] {
+    --bg-color: #d8dee2;
+    --text-color: #161b1f;
+    --border-color: #3d4b54;
+    --shadow-color: #161b1f;
+    --link-bg: #c6cfd4;
+    --link-hover-bg: #161b1f;
+    --link-hover-text: #d8dee2;
+    --quote-bg: #cfd6db;
+}
+
+body[data-theme="zine"] {
+    --bg-color: #cfcfcd;
+    --text-color: #121212;
+    --border-color: #3d3d3c;
+    --shadow-color: #121212;
+    --link-bg: #bdbdbb;
+    --link-hover-bg: #121212;
+    --link-hover-text: #cfcfcd;
+    --quote-bg: #c5c5c3;
+}
+
+body[data-theme="amber"] {
+    --bg-color: #1a1814;
+    --text-color: #d6b075;
+    --border-color: #8c734b;
+    --shadow-color: #050403;
+    --link-bg: #2b261e;
+    --link-hover-bg: #d6b075;
+    --link-hover-text: #1a1814;
+    --quote-bg: #211e19;
+}
+
+body[data-theme="forest"] {
+    --bg-color: #121714;
+    --text-color: #c4d6cb;
+    --border-color: #485e51;
+    --shadow-color: #000000;
+    --link-bg: #1c241f;
+    --link-hover-bg: #c4d6cb;
+    --link-hover-text: #121714;
+    --quote-bg: #161c18;
+}
+
+body[data-theme="north-sea"] {
+    --bg-color: #13181d;
+    --text-color: #cfd8e0;
+    --border-color: #4a5b6b;
+    --shadow-color: #06080a;
+    --link-bg: #1d252d;
+    --link-hover-bg: #cfd8e0;
+    --link-hover-text: #13181d;
+    --quote-bg: #181e24;
+}
+
+body[data-theme="peat"] {
+    --bg-color: #151210;
+    --text-color: #dfd7cc;
+    --border-color: #6b5d52;
+    --shadow-color: #050403;
+    --link-bg: #241f1b;
+    --link-hover-bg: #dfd7cc;
+    --link-hover-text: #151210;
+    --quote-bg: #1c1815;
+}
+
+body[data-theme="graphite"] {
+    --bg-color: #171717;
+    --text-color: #dadad7;
+    --border-color: #545452;
+    --shadow-color: #050505;
+    --link-bg: #242424;
+    --link-hover-bg: #dadad7;
+    --link-hover-text: #171717;
+    --quote-bg: #1e1e1e;
+}
+
+body[data-theme="terminal"] {
+    --bg-color: #000000;
+    --text-color: #00ff00;
+    --border-color: #00ff00;
+    --shadow-color: #003300;
+    --link-bg: #001a00;
+    --link-hover-bg: #00ff00;
+    --link-hover-text: #000000;
+    --quote-bg: #000a00;
+}
+
+/* Shared swatch & custom theme picker UI */
+.theme-label {
+    font-size: 0.85em;
+    font-weight: bold;
+    margin: 0 0 10px 0;
+}
+
+.theme-swatches {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.swatch {
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--border-color);
+    box-shadow: 3px 3px 0px var(--shadow-color);
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.swatch:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0px 0px 0px var(--shadow-color);
+}
+
+.swatch#custom-theme-toggle {
+    background: var(--quote-bg);
+    color: var(--text-color);
+    font-family: "Fira Code", monospace;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.custom-theme-panel {
+    margin-top: 12px;
+    padding: 10px;
+    border: 1px dotted var(--border-color);
+    background: var(--quote-bg);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.custom-theme-panel[hidden] {
+    display: none;
+}
+
+.custom-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+}
+
+.custom-row label {
+    width: 26px;
+    font-weight: bold;
+}
+
+.custom-row input[type="color"] {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 1px solid var(--border-color);
+    background: none;
+    cursor: pointer;
+}
+
+.custom-row input[type="text"] {
+    width: 76px;
+    padding: 2px 5px;
+    font-family: "Fira Code", monospace;
+    font-size: 0.8rem;
+    background: var(--bg-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+}
+
+.custom-apply-btn {
+    margin-top: 2px;
+    padding: 4px 8px;
+    font-family: "Fira Code", monospace;
+    font-size: 0.8rem;
+    font-weight: bold;
+    background: var(--text-color);
+    color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+}
+
+.custom-apply-btn:hover {
+    background: var(--bg-color);
+    color: var(--text-color);
+}

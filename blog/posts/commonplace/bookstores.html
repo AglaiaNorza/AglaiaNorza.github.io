@@ -5,6 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale:1.0" />
         <meta name="theme-color" content="#f4f4f0">
         <link rel="stylesheet" href="../../../assets/css/style.css">
+<link rel="stylesheet" href="../../../assets/css/themes.css" />
         <link rel="icon" href="../../../assets/images/star-icon.png" type="image/png" />
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,15 +22,6 @@
                 <a href="../commonplace/commonplace-wall.html" class="button back-btn">[ ← back ]</a>
                 
                 <div class="theme-selector">
-                    <p class="theme-label">theme:</p>
-                    <div class="theme-swatches">
-                        <button class="swatch" data-theme="light" style="background: #f4f4f0;" title="Light"></button>
-                        <button class="swatch" data-theme="amber" style="background: #d6b075;" title="Amber Terminal"></button>
-                        <button class="swatch" data-theme="forest" style="background: #485e51;" title="Overgrown Concrete"></button>
-                        <button class="swatch" data-theme="midnight" style="background: #5a5075;" title="Midnight Zine"></button>
-                        <button class="swatch" data-theme="chill-purple" style="background: #83769c;" title="Chill Taro"></button>
-                        <button class="swatch" data-theme="terminal" style="background: #00ff00;" title="Raw Hacker"></button>
-                    </div>
                 </div>
             </aside>
 
@@ -150,19 +142,6 @@
             </main>
         </div>
 
-        <script>
-            const swatches = document.querySelectorAll('.swatch');
-            const body = document.body;
-            const savedTheme = localStorage.getItem('site-theme') || 'light';
-            body.setAttribute('data-theme', savedTheme);
-
-            swatches.forEach(swatch => {
-                swatch.addEventListener('click', () => {
-                    const theme = swatch.getAttribute('data-theme');
-                    body.setAttribute('data-theme', theme);
-                    localStorage.setItem('site-theme', theme);
-                });
-            });
-        </script>
+<script src="../../../assets/theme.js"></script>
     </body>
 </html>

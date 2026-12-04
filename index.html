@@ -7,6 +7,7 @@
     
     <link rel="icon" href="./assets/images/star-icon.png" type="image/png" />
     <link rel="stylesheet" href="./assets/css/index-style.css" />
+    <link rel="stylesheet" href="./assets/css/themes.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=Inconsolata:wght@200..900&display=swap" rel="stylesheet">
@@ -30,6 +31,11 @@
                 <span class="menu-item"><a href="https://www.linkedin.com/in/aglaia-norza/" target="_blank" rel="noopener noreferrer">LINKEDIN</a></span>
                 <span class="menu-item"><a href="https://rateyourmusic.com/~aglaianorza" target="_blank" rel="noopener noreferrer">RYM</a></span>
                 <span class="menu-item"><a href="https://open.spotify.com/user/dtcvdixhmitdfl39jd4ulk239?si=d1df6ada55df48cc" target="_blank" rel="noopener noreferrer">SPOTIFY</a></span>
+
+                <div class="theme-menu-wrapper">
+                    <button type="button" class="menu-item theme-menu-btn" id="theme-menu-btn">THEME</button>
+                    <div class="theme-selector" id="home-theme-popover" hidden></div>
+                </div>
             </div>
 
         <div class="content-area">
@@ -182,6 +188,8 @@
             <img id="lightbox-img" src="" alt="expanded image">
         </div>
 
+<script src="./assets/theme.js"></script>
+
         <script>
 const lightbox = document.getElementById('lightbox');
 const lightboxImg = document.getElementById('lightbox-img');
@@ -227,7 +235,25 @@ windowContainer.classList.add('window-maximized');
 maximizeBtn.addEventListener('click', () => {
 windowContainer.classList.toggle('window-maximized');
 });
-        </script>
+
+
+
+const themeMenuBtn = document.getElementById('theme-menu-btn');
+    const themePopover = document.getElementById('home-theme-popover');
+
+    themeMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        themePopover.hidden = !themePopover.hidden;
+    });
+
+    themePopover.addEventListener('click', (e) => {
+        e.stopPropagation();
+    });
+
+    document.addEventListener('click', () => {
+        themePopover.hidden = true;
+    });
+</script>
 
 
     </body>
