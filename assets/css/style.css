@@ -77,8 +77,17 @@ a:hover {
 }
 
 .sidebar-posts {
+    border-top: 2px solid var(--border-color);
+    margin-top: 10px;
+    flex-grow: 1;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+.sidebar .sidebar-posts {
     border: 1px dotted var(--border-color);
     background: var(--quote-bg);
+    margin-top: 0;
     padding: 10px;
     flex-grow: 1;
     overflow-y: auto;
@@ -97,16 +106,16 @@ a:hover {
     margin: 0;
 }
 
-.sidebar-posts .post-list li:last-child {
+.sidebar .sidebar-posts .post-list li:last-child {
     border-bottom: none;
     margin-bottom: 0;
     padding-bottom: 0;
-}.theme-selector {
+}
+
+.theme-selector {
     border-top: 2px solid var(--border-color);
     padding-top: 10px;
 }
-
-
 .theme-label {
     font-size: 0.85em;
     font-weight: bold;
