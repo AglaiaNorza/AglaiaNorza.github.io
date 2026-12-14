@@ -760,7 +760,13 @@ a.grid-box.clickable-block:has(> .block-caption),
     cursor: pointer;
 }
 
+.grid-box.feed-block:not(.image-block) {
+    padding-bottom: 0;
+}
 
+.grid-box.feed-block:not(.image-block) .date {
+    margin: auto -20px 0 -20px;
+}
 
 
 /* GALLERY */
