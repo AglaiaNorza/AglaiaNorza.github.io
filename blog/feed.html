@@ -57,18 +57,25 @@
 
             <main class="content-grid">
 
+                                <div class="grid-box image-block feed-block">
+                    <figure>
+                        <img src="../assets/images/feed/gino.jpg" ></img>
+                    </figure>
+                    <p class="date">gino (<3) </p>
+                </div>
 
-                <div class="grid-box feed-block">
-                    <p style="margin-top:-0.25em">some things i want to try/do:</p>
-                            <ul style="margin-top: -0.5em">
-                                <li>freezing rice for meal preps (i hate cooking rice)</li>
+<div class="grid-box feed-block read-more">
+    <p style="margin-top:-0.25em">some things i want to try/do:</p>
+    <ul style="margin-top: -0.5em">
+                                <li>i want to get into miso soup! i have bought the basic ingredients, and my ig feed has been flooded with miso soup content. as alberto noticed, my likes are a mix of miso soup recipes and vienna christmas market mugs. (i have tried instant miso soup, but i now have miso paste, dashi, and proper soft tofu)</li>
                                 <li>soup/noodles meal prep jars (pre-cut vegetables and noodles in a jar, add hot water)</li>
-                                <li>marinating tofu</li>
-                                <li>shaved oven tofu</li>
-                                <li>garlic butter udon</li>
+                                <li>shaved oven (well-seasoned, kebab-like) tofu</li>
                                 <li>peanut butter in dishes (i don't like it as a spread, but it should be good in noodles)</li>
+                                <li>freezing rice for meal preps (i hate cooking rice)</li>
                                 <li>shrimps! not too costly, and a nice protein source in noodles!</li>
+                                <li>garlic butter udon</li>
                                 <li>seeing if boiling tofu in salted water actually helps</li>
+                                <li>marinating tofu</li>
                                 <li>incorporate more cucumber (vegetables without needing to cook...)(though it's expensive)</li>
                                 <li>leaves (broccoli ?) in noodles</li>
                             </ul>
@@ -229,6 +236,54 @@
 
                         lightbox.addEventListener('click', () => {
                             lightbox.classList.remove('active');
+                        });
+                    });
+
+                    const readMoreBlocks = document.querySelectorAll('.feed-block.read-more');
+
+                    readMoreBlocks.forEach(block => {
+                        const dateEl = block.querySelector('.date');
+                        const customHeight = block.dataset.height ? `${block.dataset.height}px` : null;
+
+                        const wrapper = document.createElement('div');
+                        wrapper.className = 'feed-collapsible';
+                        if (customHeight) {
+                            wrapper.style.maxHeight = customHeight;
+                        }
+
+                        while (block.firstChild && block.firstChild !== dateEl) {
+                            wrapper.appendChild(block.firstChild);
+                        }
+
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = 'read-more-btn';
+                        btn.textContent = 'read more ↓';
+
+                        block.insertBefore(wrapper, dateEl || null);
+                        block.insertBefore(btn, dateEl || null);
+
+                        btn.addEventListener('click', () => {
+                            const isExpanded = block.classList.contains('is-expanded');
+
+                            if (!isExpanded) {
+                                block.classList.add('is-expanded');
+                                wrapper.style.maxHeight = wrapper.scrollHeight + 'px';
+                                btn.textContent = 'read less ↑';
+
+                                wrapper.addEventListener('transitionend', function handler(e) {
+                                    if (e.propertyName === 'max-height' && block.classList.contains('is-expanded')) {
+                                        wrapper.style.maxHeight = 'none';
+                                    }
+                                    wrapper.removeEventListener('transitionend', handler);
+                                });
+                            } else {
+                                wrapper.style.maxHeight = wrapper.scrollHeight + 'px';
+                                wrapper.offsetHeight;
+                                block.classList.remove('is-expanded');
+                                wrapper.style.maxHeight = customHeight || '';
+                                btn.textContent = 'read more ↓';
+                            }
                         });
                     });
                 </script>

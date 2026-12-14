@@ -768,6 +768,57 @@ a.grid-box.clickable-block:has(> .block-caption),
     margin: auto -20px 0 -20px;
 }
 
+.feed-collapsible {
+    position: relative;
+    max-height: 250px;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+}
+
+.feed-collapsible::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 45px;
+    background: linear-gradient(to bottom, transparent, var(--bg-color));
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+.feed-block.is-expanded .feed-collapsible::after {
+    opacity: 0;
+}
+
+.read-more-btn {
+    display: block;
+    width: calc(100% + 40px);
+    margin: 10px -20px 0 -20px;
+    padding: 8px 15px;
+    background: var(--quote-bg);
+    color: var(--text-color);
+    border: none;
+    border-top: 1px dashed var(--border-color);
+    font-family: "Fira Code", monospace;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: lowercase;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.image-block .read-more-btn {
+    width: 100%;
+    margin: 0;
+}
+
+.read-more-btn:hover {
+    background: var(--link-hover-bg);
+    color: var(--link-hover-text);
+}
+
 
 /* GALLERY */
 
