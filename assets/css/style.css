@@ -824,6 +824,15 @@ a.grid-box.clickable-block:has(> .block-caption),
     color: var(--link-hover-text);
 }
 
+.feed-block img,
+.feed-block video,
+.snow-block img,
+.snow-block video {
+    background-color: var(--quote-bg);
+    min-height: 220px;
+    width: 100%;
+    display: block;
+}
 
 /* GALLERY */
 

@@ -67,7 +67,7 @@
 <div class="grid-box image-block feed-block">
     <p class="tea-title">day eight: calm me</p>
     <figure>
-        <img src="../../assets/images/feed/advent-tea/day-8.jpg" alt="apfel zimt" loading="lazy">
+        <img src="../../assets/images/feed/advent-tea/day-8.jpg" alt="apfel zimt" loading="lazy" decode="async"  decoding="async">
         <figcaption>
             uuuuuh i don't like licorice :/. i appreciate the peppermint notes, but the licorice and the cinnamon are not my jam. but it's not weak, which is nice.<br>
 <span style="opacity: 0.55;">[ingredients: ceylon cinnamon, peppermint, licorice, lavender]</span><br>
@@ -81,7 +81,7 @@
 <div class="grid-box image-block feed-block">
     <p class="tea-title">day seven: earl gray vanilla</p>
     <figure>
-        <img src="../../assets/images/feed/advent-tea/day-7.jpg" alt="apfel zimt" loading="lazy">
+        <img src="../../assets/images/feed/advent-tea/day-7.jpg" alt="apfel zimt" loading="lazy" decode="async"  decoding="async">
         <figcaption>
             a classic! and not done badly! i was positively surprised.
 <span style="opacity: 0.55;">[ingredients: black tea (unspecified), lemon peel, natural vanilla flavoring, natural bergamot flavoring, vanilla, rose petals]</span><br>
@@ -96,7 +96,7 @@
 <div class="grid-box image-block feed-block">
     <p class="tea-title">day six: happy me </p>
     <figure>
-        <img src="../../assets/images/feed/advent-tea/day-6.jpg" alt="apfel zimt" loading="lazy">
+        <img src="../../assets/images/feed/advent-tea/day-6.jpg" alt="apfel zimt" loading="lazy" decode="async"  decoding="async">
         <figcaption>
             this was quite nice! i don't really have any notes. it didn't wow me, but it didn't disappoint me either.<br>
 <span style="opacity: 0.55;">[ingredients: lemongrass, apple, orange peel, ginger root, cardamom, coriander, ceylon cinnamon, marigold blossoms]</span><br>
@@ -112,7 +112,7 @@
 <div class="grid-box image-block feed-block">
     <p class="tea-title">day five: white tea, blueberry & elderflower</p>
     <figure>
-        <img src="../../assets/images/feed/advent-tea/day-5.jpg" alt="apfel zimt" loading="lazy">
+        <img src="../../assets/images/feed/advent-tea/day-5.jpg" alt="apfel zimt" loading="lazy" decode="async" >
         <figcaption>
             this was definitely the best one so far! a bit too "bland", but that kind of expected from packet teas. aside from that, white tea works very well with berries!<br>
 <span style="opacity: 0.55;">[ingredients: white tea (unspecified), lemongrass, elderflower, blackberry leaves, licorice, natural blueberry flavor, blueberries]</span><br>
@@ -127,7 +127,7 @@
 <div class="grid-box image-block feed-block">
     <p class="tea-title">day four: black chai </p>
     <figure>
-        <img src="../../assets/images/feed/advent-tea/day-4.jpg" alt="apfel zimt" loading="lazy">
+        <img src="../../assets/images/feed/advent-tea/day-4.jpg" alt="apfel zimt" loading="lazy" decode="async" >
         <figcaption>
             i love chai, but it needs to be <span style="text-transform: uppercase">INTENSE</span>. this was too bland :( still, not unpleasant.<br>
 <span style="opacity: 0.55;">[ingredients: black tea (unspecified), ginger, cinnamon, cloves, turmeric, nutmeg, black pepper, mace, cardamom]</span><br>
@@ -142,7 +142,7 @@
 <div class="grid-box image-block feed-block">
     <p class="tea-title">day three: kakao, zimt & zingwer</p>
     <figure>
-        <img src="../../assets/images/feed/advent-tea/day-3.jpg" alt="apfel zimt" loading="lazy">
+        <img src="../../assets/images/feed/advent-tea/day-3.jpg" alt="apfel zimt" loading="lazy" decode="async" >
         <figcaption>
             i don't really like teas that try to mimic sweet things, and "chocolate" teas are probably the epitome of them. this felt artificial and uninteresting, even despite the ginger and cinnamon.<br>
 <span style="opacity: 0.55;">[ingredients: ceylon cinnamon, cocoa, fennel, ginger ]</span><br>
@@ -156,7 +156,7 @@
 <div class="grid-box image-block feed-block">
     <p class="tea-title">day two: apfel zimt</p>
     <figure>
-        <img src="../../assets/images/feed/advent-tea/day-2.jpg" alt="apfel zimt" loading="lazy">
+        <img src="../../assets/images/feed/advent-tea/day-2.jpg" alt="apfel zimt" loading="lazy" decode="async" >
         <figcaption>
             hibiscus again! this time a bit less overpowering, but i didn't expect it in a tea called "apple cinnamon" (maybe it was supposed to represent the apple? a bitter apple for sure). you could kind of taste the cinnamon, but i would still say that hibiscus as the first ingredient is not a good option on a warm-sounding tea (or for any blend in which the next ingredients aren't strong).<br>
 <span style="opacity: 0.55;">[ingredients: hibiscus, rosehip, cinnamon, licorice, apple, peppermint, natural strawberry, peach and raspberry flavoring]</span><br>
@@ -171,7 +171,7 @@
 <div class="grid-box image-block feed-block">
     <p class="tea-title">day one: super beeren</p>
     <figure>
-        <img src="../../assets/images/feed/advent-tea/day-1.jpg" alt="super beeren" loading="lazy">
+        <img src="../../assets/images/feed/advent-tea/day-1.jpg" alt="super beeren" loading="lazy" decode="async" >
 <figcaption>
             this mostly tasted of hibiscus, which i like, but the spearmint, which would have given it a nice fresh twist, was not present at all (the only other ingredient that had a presence was beetroot, but only slightly). overall, it was kind of one-dimensional, and i wouldn't see myself reaching for something like this over plain hibiscus.<br>
             (but it was super pink/red! the stained teabag looked cute)
@@ -190,64 +190,14 @@
             <img id="lightbox-img" src="" alt="enlarged view">
         </div>
 
+
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-    const videos = document.querySelectorAll('.snow-block video');
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.play();
-            } else {
-                entry.target.pause();
-            }
-        });
-    }, { threshold: 0.5 });
-
-    videos.forEach(video => {
-        observer.observe(video);
-
-        video.addEventListener('click', () => {
-            if (video.webkitEnterFullscreen) {
-                video.muted = false;
-                video.webkitEnterFullscreen();
-                return;
-            }
-
-            const isFullscreen = document.fullscreenElement || document.webkitFullscreenElement;
-            if (!isFullscreen) {
-                if (video.requestFullscreen) {
-                    video.requestFullscreen();
-                } else if (video.webkitRequestFullscreen) {
-                    video.webkitRequestFullscreen();
-                }
-            } else {
-                if (document.exitFullscreen) {
-                    document.exitFullscreen();
-                } else if (document.webkitExitFullscreen) {
-                    document.webkitExitFullscreen();
-                }
-            }
-        });
-
-        const onFullscreenChange = () => {
-            const currentFS = document.fullscreenElement || document.webkitFullscreenElement;
-            video.muted = currentFS !== video;
-        };
-
-        document.addEventListener('fullscreenchange', onFullscreenChange);
-        document.addEventListener('webkitfullscreenchange', onFullscreenChange);
-
-        video.addEventListener('webkitendfullscreen', () => {
-            video.muted = true;
-        });
-    });
-
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
-    const snowImages = document.querySelectorAll('.snow-block img');
+    const feedImages = document.querySelectorAll('.feed-block img');
 
-    snowImages.forEach(img => {
+    feedImages.forEach(img => {
         img.addEventListener('click', () => {
             lightboxImg.src = img.src;
             lightboxImg.alt = img.alt || '';
@@ -266,7 +216,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 
-
 document.querySelectorAll('.star-strip').forEach(strip => {
     const rating = parseFloat(strip.dataset.rating) || 0;
     strip.setAttribute('aria-label', `${rating} out of 5 stars`);
@@ -274,23 +223,16 @@ document.querySelectorAll('.star-strip').forEach(strip => {
     let starsHTML = '';
     for (let i = 1; i <= 5; i++) {
         if (rating >= i) {
-            // Full star
             starsHTML += `<svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/></svg>`;
         } else if (rating >= i - 0.5) {
-            // Half star
             starsHTML += `<svg viewBox="0 0 24 24"><defs><linearGradient id="half-${i}"><stop offset="50%" stop-color="currentColor"/><stop offset="50%" stop-color="transparent"/></linearGradient></defs><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="url(#half-${i})" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/></svg>`;
         } else {
-            // Empty star
             starsHTML += `<svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/></svg>`;
         }
     }
     strip.innerHTML = starsHTML;
 });
-
-</script> 
-
-
-
+</script>
 
 <script src="../../assets/theme.js"></script>
     </body>
