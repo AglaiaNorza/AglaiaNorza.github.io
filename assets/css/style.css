@@ -829,7 +829,6 @@ a.grid-box.clickable-block:has(> .block-caption),
 .snow-block img,
 .snow-block video {
     background-color: var(--quote-bg);
-    min-height: 220px;
     width: 100%;
     display: block;
 }
