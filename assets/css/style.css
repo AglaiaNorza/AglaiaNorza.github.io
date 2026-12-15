@@ -730,10 +730,15 @@ a.grid-box.clickable-block:has(> .block-caption),
 
 @media (max-width: 900px) {
     .post-left-col {
-        position: relative !important;
-        width: 100% !important;
-        height: auto;
-        margin-bottom: 20px;
+        display: contents;
+    }
+
+    .post-side-block {
+        width: 100%;
+    }
+
+    .terminal-box {
+        order: 1;
     }
 }
 
